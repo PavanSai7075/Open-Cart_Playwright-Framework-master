@@ -1,0 +1,107 @@
+import { defineConfig, devices } from '@playwright/test';
+import dotenv from 'dotenv';
+dotenv.config();
+
+export default defineConfig({
+  testDir: './tests',
+  /* Run tests in files in parallel */
+  fullyParallel: true,
+  /* Fail the build on CI if you accidentally left test.only in the source code. */
+  forbidOnly: !!process.env.CI,
+  /* Retry on CI only */
+  //retries: process.env.CI ? 2 : 0,
+  /* Opt out of parallel tests on CI. */
+  workers: process.env.CI ? 1 : undefined,
+  /* Reporter to use. See https://playwright.dev/docs/test-reporters */
+  reporter: [
+    ['list'],
+    ['html', {open: 'never'}],
+    ['allure-playwright']
+  ],
+  /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
+  use: {
+    /* Base URL to use in actions like `await page.goto('')`. */
+    baseURL: process.env.UI_BASE_URL!,
+
+    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
+    trace: 'off',
+    headless: true,
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
+
+    //httpCredentials is unique, no duplicates
+    httpCredentials: {
+      username: 'admin',
+      password: 'admin'
+    }
+  },
+
+  metadata: {
+    appUsername: 'sk09@test.com',
+    appPassword: 'test123'
+  },
+
+  /* Configure projects for major browsers */
+  projects: [
+    // {
+    //   name: 'Chromium',
+    //   use: { 
+    //     browserName: 'chromium', 
+    //     viewport: {width: 1920, height: 1080}, 
+    //     launchOptions: {
+    //       args: [],
+    //       ignoreDefaultArgs: ['--window-size=1280,720']
+    //     }
+    //   },
+    // },
+
+    // {
+    //   name: 'Firefox',
+    //   use: { 
+    //     browserName: 'firefox', 
+    //     viewport: {width: 1920, height: 1080}, 
+    //     launchOptions: {
+    //       args: [],
+    //       ignoreDefaultArgs: ['--window-size=1280,720']
+    //     }
+    //   },
+    // },
+
+    // {
+    //   name: 'Webkit',
+    //   use: { 
+    //     browserName: 'webkit', 
+    //     viewport: {width: 1920, height: 1080}, 
+    //     launchOptions: {
+    //       args: [],
+    //       ignoreDefaultArgs: ['--window-size=1280,720']
+    //     }
+    //   },
+    // },
+
+    /* Test against branded browsers. */
+    // {
+    //   name: 'Microsoft Edge',
+    //   use: { channel: 'msedge', 
+    //     viewport: null, 
+    //     launchOptions: {
+    //       args: ['--start-maximized'],
+    //       ignoreDefaultArgs: ['--window-size=1280,720']
+    //     }
+    //   },
+    // },
+    {
+      name: 'Google Chrome',
+      use: { channel: 'chrome', 
+        viewport: null, 
+        launchOptions: {
+          args: ['--start-maximized'],
+          ignoreDefaultArgs: ['--window-size=1280,720']
+        }
+      },
+    },
+  ],
+
+  
+
+});
